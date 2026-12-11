@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6efe5">
+  <title>Mommy's Little Haven — A cozy story</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #303b37;
+      --muted: #68756c;
+      --paper: #fffdf8;
+      --cream: #f6efe5;
+      --sage: #718b73;
+      --sage-dark: #4e6b56;
+      --peach: #e6a783;
+      --line: #e8e2d7;
+      font-family: "Trebuchet MS", ui-rounded, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 9%, #fff8e9 0, transparent 34rem),
+        radial-gradient(ellipse at 92% 84%, #e1eadc 0, transparent 38rem),
+        var(--cream);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    button, input { font: inherit; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #d38c63; outline-offset: 3px; }
+    .game { width: min(100%, 760px); }
+    .brand { text-align: center; margin-bottom: 16px; color: var(--sage-dark); font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+    .card {
+      overflow: hidden;
+      background: color-mix(in srgb, var(--paper) 94%, transparent);
+      border: 1px solid #fff;
+      border-radius: 28px;
+      box-shadow: 0 24px 70px #53634b20, 0 3px 12px #53634b0c;
+    }
+    .scene-art {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #dce8df, #f8e7d2 63%, #e8d4c2);
+    }
+    .scene-art::before, .scene-art::after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); }
+    .scene-art::before { width: 250px; height: 250px; background: #fff9e67a; top: -150px; left: -40px; }
+    .scene-art::after { width: 300px; height: 300px; background: #809a7150; right: -120px; bottom: -240px; }
+    .art-emoji { font-size: clamp(5rem, 18vw, 8rem); line-height: 1; filter: drop-shadow(0 10px 12px #534e3830); z-index: 1; animation: float 4s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-7px) rotate(2deg); } }
+    .content { padding: clamp(24px, 6vw, 46px); }
+    .eyebrow { color: var(--sage-dark); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); line-height: .98; margin: 0 0 16px; }
+    h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.08; margin: 0 0 14px; }
+    .story { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.12rem, 3vw, 1.3rem); line-height: 1.72; color: #4e5a51; margin: 0 0 26px; }
+    .small { color: var(--muted); line-height: 1.6; margin: 0 0 22px; }
+    .name-form { display: flex; gap: 10px; max-width: 470px; margin-top: 24px; }
+    input { min-width: 0; flex: 1; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+    .button, .choice {
+      border: 0; cursor: pointer; border-radius: 14px; transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .button { padding: 14px 20px; color: white; font-weight: 800; background: var(--sage-dark); box-shadow: 0 5px 0 #344b3b; }
+    .button:hover, .choice:hover { transform: translateY(-2px); }
+    .button:active, .choice:active { transform: translateY(1px); }
+    .choices { display: grid; gap: 11px; }
+    .choice { width: 100%; padding: 16px 18px; text-align: left; color: var(--ink); background: #f7f5ee; border: 1px solid #ebe8de; font-weight: 700; line-height: 1.45; }
+    .choice:hover { background: #edf2e9; border-color: #cdd9c9; box-shadow: 0 6px 16px #566c4c13; }
+    .choice span { display: inline-block; width: 2rem; color: var(--sage-dark); font-size: 1.15rem; }
+    .progress { display: flex; align-items: center; gap: 8px; margin-bottom: 30px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #dedfd5; }
+    .dot.done { background: var(--sage); }
+    .progress-label { margin-left: 5px; font-size: .78rem; color: var(--muted); font-weight: 700; }
+    .note { border-left: 3px solid var(--peach); padding: 10px 0 10px 14px; color: var(--muted); margin: 18px 0 24px; line-height: 1.55; }
+    .ending-icon { font-size: 3rem; margin-bottom: 12px; }
+    .footer { text-align: center; color: #778276; font-size: .78rem; padding: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 520px) {
+      body { padding: 14px 10px; }
+      .scene-art { min-height: 170px; }
+      .name-form { flex-direction: column; }
+      .button { width: 100%; }
+      .content { padding: 26px 22px 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <div class="brand">✿ Mommy's Little Haven ✿</div>
+    <section class="card" aria-live="polite" aria-atomic="true">
+      <div class="scene-art" aria-hidden="true"><span class="art-emoji" id="art">🏡</span></div>
+      <div class="content" id="welcome">
+        <p class="eyebrow">A little story for you</p>
+        <h1>A place to land.</h1>
+        <p class="story">Rain taps a gentle rhythm on the windows. At the end of a winding lane, a tiny cottage glows beneath the trees. The door is open, the kettle is warm, and tonight's story is waiting for you.</p>
+        <p class="small">Make a few choices, follow a small bit of magic, and see what kind of haven you make.</p>
+        <form class="name-form" id="start-form">
+          <label for="player-name" class="sr-only" style="position:absolute;left:-10000px">Your name</label>
+          <input id="player-name" name="name" maxlength="24" autocomplete="given-name" placeholder="What should we call you?" aria-label="What should we call you?">
+          <button class="button" type="submit">Come on in <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <div class="content" id="play" hidden>
+        <div class="progress" id="progress" aria-label="Story progress"></div>
+        <p class="eyebrow" id="chapter-label"></p>
+        <h2 id="title"></h2>
+        <p class="story" id="story"></p>
+        <div class="note" id="memory" hidden></div>
+        <div class="choices" id="choices"></div>
+      </div>
+      <div class="content" id="ending" hidden>
+        <div class="ending-icon" id="ending-icon" aria-hidden="true"></div>
+        <p class="eyebrow">Your story's little ending</p>
+        <h2 id="ending-title"></h2>
+        <p class="story" id="ending-story"></p>
+        <p class="small" id="ending-extra"></p>
+        <button class="button" id="replay" type="button">Play again <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+    <div class="footer">A cozy little choose-your-own-adventure · No wrong turns here</div>
+  </main>
+  <script>
+    const chapters = [
+      {
+        label: "Chapter one · The open door",
+        title: "A light in the window",
+        art: "🕯️",
+        story: name => `${name}, the cottage door swings shut behind you, keeping the rainy evening outside. A sleepy orange cat blinks from the hearth. In the quiet, you notice three ways to make this place feel like yours.`,
+        choices: [
+          { icon: "🔥", text: "Get the little fire going and warm the whole room.", trait: "warmth", memory: "You coaxed a sleepy fire into a golden glow. The cat has decided you are trustworthy." },
+          { icon: "🦋", text: "Follow a blue moth toward the garden door.", trait: "wonder", memory: "A blue moth led you to the garden. It circles you once, like a tiny hello." },
+          { icon: "🧣", text: "Hang a dry scarf by the door for the next visitor.", trait: "kindness", memory: "You left a soft scarf where a cold traveler might find it. The cottage seems glad." }
+        ]
+      },
+      {
+        label: "Chapter two · A small surprise",
+        title: "The cottage has a secret",
+        art: "🐈",
+        story: name => `The cat pads over and drops a brass key at your feet. ${name}, behind the old pantry is a tiny round door, no taller than a teapot. Something on the other side gives a polite little knock.`,
+        choices: [
+          { icon: "🍵", text: "Put the kettle on before you answer.", trait: "warmth", memory: "The kettle sings. Whatever is behind the door will be welcomed with something warm." },
+          { icon: "🔑", text: "Turn the brass key and see what is hiding.", trait: "wonder", memory: "The little door opens onto a moonlit burrow, full of maps and tiny glowing mushrooms." },
+          { icon: "🍪", text: "Leave a biscuit outside the door, just in case.", trait: "kindness", memory: "A small paw reaches out for the biscuit. A moment later, a tiny thank-you note appears." }
+        ]
+      },
+      {
+        label: "Chapter three · Make a wish",
+        title: "The moonlit garden",
+        art: "🌙",
+        story: name => `The little visitor is a field mouse in a waistcoat, carrying a lantern no bigger than a thimble. It asks you to help make one wish for the garden before moonset. ${name}, what will you wish for?`,
+        choices: [
+          { icon: "🌷", text: "A sunny patch where everyone can rest.", trait: "warmth", memory: "A patch of soft sunlight settles over the garden, even in the middle of the night." },
+          { icon: "✨", text: "A secret path that leads somewhere lovely.", trait: "wonder", memory: "Silver stepping-stones appear, leading to a hidden pond full of stars." },
+          { icon: "🌱", text: "Enough flowers and berries for every small neighbor.", trait: "kindness", memory: "The garden fills with berries and flowers. There is more than enough for all." }
+        ]
+      }
+    ];
+    const endings = {
+      warmth: { icon: "🪟", title: "The Lantern-Keeper's Haven", text: "From then on, a golden light shines in the cottage window every evening. Tired travelers, curious cats, and anyone needing a quiet moment always know where to find a warm welcome.", extra: "Your haven feels like a deep breath and a favorite blanket." },
+      wonder: { icon: "🌌", title: "The Little House of Wonders", text: "The cottage becomes a doorway to a hundred gentle adventures. Every key opens a new path, every moth knows a secret, and the moon leaves a different gift on the windowsill each night.", extra: "Your haven is full of little surprises and lovely possibilities." },
+      kindness: { icon: "🌼", title: "The Garden That Gives", text: "Soon, tiny neighbors come from all across the woods. They leave berries, stories, and small treasures by the door. The garden grows generous enough to feed everyone who finds their way there.", extra: "Your haven makes the whole neighborhood feel cared for." }
+    };
+    const traits = { warmth: 0, wonder: 0, kindness: 0 };
+    let chapterIndex = 0;
+    let playerName = "friend";
+    let lastMemory = "";
+    const $ = id => document.getElementById(id);
+
+    function begin(event) {
+      event.preventDefault();
+      const enteredName = $("player-name").value.trim();
+      playerName = enteredName || "friend";
+      $("welcome").hidden = true;
+      $("play").hidden = false;
+      showChapter();
+    }
+    function showChapter() {
+      const chapter = chapters[chapterIndex];
+      $("art").textContent = chapter.art;
+      $("chapter-label").textContent = chapter.label;
+      $("title").textContent = chapter.title;
+      $("story").textContent = chapter.story(playerName);
+      $("memory").hidden = !lastMemory;
+      $("memory").textContent = lastMemory;
+      const progress = $("progress");
+      progress.replaceChildren();
+      chapters.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = `dot${i <= chapterIndex ? " done" : ""}`;
+        dot.setAttribute("aria-hidden", "true");
+        progress.append(dot);
+      });
+      const label = document.createElement("span");
+      label.className = "progress-label";
+      label.textContent = `Part ${chapterIndex + 1} of ${chapters.length}`;
+      progress.append(label);
+      const choices = $("choices");
+      choices.replaceChildren();
+      chapter.choices.forEach(choice => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.innerHTML = `<span aria-hidden="true">${choice.icon}</span>${choice.text}`;
+        button.addEventListener("click", () => choose(choice));
+        choices.append(button);
+      });
+    }
+    function choose(choice) {
+      traits[choice.trait] += 1;
+      lastMemory = choice.memory;
+      chapterIndex += 1;
+      if (chapterIndex < chapters.length) {
+        showChapter();
+      } else {
+        showEnding();
+      }
+    }
+    function showEnding() {
+      const max = Math.max(...Object.values(traits));
+      const tied = Object.keys(traits).filter(trait => traits[trait] === max);
+      const trait = tied[Math.floor(Math.random() * tied.length)];
+      const ending = endings[trait];
+      $("art").textContent = ending.icon;
+      $("play").hidden = true;
+      $("ending").hidden = false;
+      $("ending-icon").textContent = ending.icon;
+      $("ending-title").textContent = ending.title;
+      $("ending-story").textContent = `${playerName}, ${ending.text}`;
+      $("ending-extra").textContent = ending.extra;
+    }
+    function replay() {
+      Object.keys(traits).forEach(trait => traits[trait] = 0);
+      chapterIndex = 0;
+      lastMemory = "";
+      $("ending").hidden = true;
+      $("play").hidden = false;
+      showChapter();
+    }
+    $("start-form").addEventListener("submit", begin);
+    $("replay").addEventListener("click", replay);
+  </script>
+</body>
+</html>
